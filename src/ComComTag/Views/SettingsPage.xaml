@@ -1,0 +1,100 @@
+<UserControl x:Class="ComComTag.Views.SettingsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <UserControl.Resources>
+    <Style x:Key="Section" TargetType="Border" BasedOn="{StaticResource Card}"><Setter Property="Padding" Value="18,14"/><Setter Property="Margin" Value="0,0,0,12"/></Style>
+    <Style x:Key="Row" TargetType="DockPanel"><Setter Property="Margin" Value="0,8,0,0"/></Style>
+    <Style x:Key="RowLabel" TargetType="Label" BasedOn="{StaticResource FieldLabel}"><Setter Property="Width" Value="170"/></Style>
+    <Style x:Key="Insert" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Margin" Value="0,0,6,6"/><EventSetter Event="Click" Handler="OnInsert"/></Style>
+  </UserControl.Resources>
+  <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" Padding="0,0,12,0">
+    <StackPanel MaxWidth="860" HorizontalAlignment="Stretch">
+      <TextBlock Text="Settings" FontSize="26" FontWeight="SemiBold" Margin="2,0,0,14"/>
+      <Border Style="{StaticResource Section}">
+        <StackPanel>
+          <TextBlock Text="Filenames" Style="{StaticResource Heading}"/>
+          <DockPanel Style="{StaticResource Row}">
+            <Label Content="Pattern" Style="{StaticResource RowLabel}"/>
+            <TextBox x:Name="PatternBox" Text="{Binding S.FilenamePattern, UpdateSourceTrigger=PropertyChanged}" FontFamily="Consolas" AutomationProperties.Name="Filename pattern"/>
+          </DockPanel>
+          <WrapPanel Margin="170,8,0,0">
+            <Button Style="{StaticResource Insert}" Content="{}{Date}"/><Button Style="{StaticResource Insert}" Content="{}{Artist}"/>
+            <Button Style="{StaticResource Insert}" Content="{}{Show}"/><Button Style="{StaticResource Insert}" Content="{}{Location}"/>
+            <Button Style="{StaticResource Insert}" Content="{}({Track})"/>
+          </WrapPanel>
+          <TextBlock Margin="170,0,0,0" Style="{StaticResource Subtle}">Write {ARTIST} for capitals or {artist} for lower case. Anything left blank is skipped, along with its separator.</TextBlock>
+          <DockPanel Style="{StaticResource Row}">
+            <Label Content="Date format" Style="{StaticResource RowLabel}"/>
+            <ComboBox ItemsSource="{Binding DateFormats}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding S.DateFormat}" HorizontalAlignment="Left" MinWidth="260" AutomationProperties.Name="Date format"/>
+          </DockPanel>
+          <DockPanel Style="{StaticResource Row}">
+            <Label Content="Example" Style="{StaticResource RowLabel}"/>
+            <TextBlock Text="{Binding Example}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+          </DockPanel>
+          <WrapPanel Margin="0,12,0,0">
+            <CheckBox Content="Shorten long artist lists: from" IsChecked="{Binding S.GroupArtists}" VerticalAlignment="Center"/>
+            <ComboBox ItemsSource="{Binding GroupSizes}" SelectedItem="{Binding S.GroupArtistsFrom}" Margin="8,0" MinWidth="70" AutomationProperties.Name="Number of artists"/>
+            <TextBlock Text="artists, write the first one" VerticalAlignment="Center"/>
+            <TextBox Text="{Binding S.GroupArtistsText, UpdateSourceTrigger=PropertyChanged}" Width="150" Margin="8,0,0,0" AutomationProperties.Name="Text after the first artist"/>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+      <Border Style="{StaticResource Section}">
+        <StackPanel>
+          <TextBlock Text="Suggestions" Style="{StaticResource Heading}"/>
+          <TextBlock Style="{StaticResource Subtle}" Text="Offered as you type. One per line." Margin="0,2,0,8"/>
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <StackPanel>
+              <Label Content="Artists" Style="{StaticResource FieldLabel}" Margin="0,0,0,6"/>
+              <TextBox Text="{Binding ArtistsText, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" Height="170" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Artists"/>
+              <CheckBox Content="Add new artists when I save" IsChecked="{Binding S.LearnArtists}" Margin="0,6,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+              <Label Content="Venues" Style="{StaticResource FieldLabel}" Margin="0,0,0,6"/>
+              <TextBox Text="{Binding VenuesText, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" Height="170" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Venues"/>
+              <CheckBox Content="Add new venues when I save" IsChecked="{Binding S.LearnVenues}" Margin="0,6,0,0"/>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+      <Border Style="{StaticResource Section}">
+        <StackPanel>
+          <TextBlock Text="Tags" Style="{StaticResource Heading}"/>
+          <CheckBox Content="With several artists, use the first as album artist (otherwise “Various Artists”)" IsChecked="{Binding S.FirstArtistIsAlbumArtist}" Margin="0,8,0,0"/>
+          <CheckBox Content="“Clear tags” removes every tag, not only the ones ComComTag writes" IsChecked="{Binding S.ClearRemovesEverything}" Margin="0,4,0,0"/>
+        </StackPanel>
+      </Border>
+      <Border Style="{StaticResource Section}">
+        <StackPanel>
+          <TextBlock Text="New audiobooks" Style="{StaticResource Heading}"/>
+          <DockPanel Style="{StaticResource Row}">
+            <Label Content="Quality" Style="{StaticResource RowLabel}"/>
+            <ComboBox ItemsSource="{Binding Bitrates}" SelectedItem="{Binding S.AudiobookBitrate}" HorizontalAlignment="Left" MinWidth="120" AutomationProperties.Name="Audiobook quality"/>
+          </DockPanel>
+          <DockPanel Style="{StaticResource Row}">
+            <Label Content="Artist" Style="{StaticResource RowLabel}"/>
+            <TextBox Text="{Binding S.AudiobookArtist, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Width="260" AutomationProperties.Name="Audiobook artist"/>
+          </DockPanel>
+          <TextBlock Text="Quality and artist are used the next time ComComTag starts." Style="{StaticResource Subtle}" Margin="170,6,0,0"/>
+          <CheckBox Content="Add the length to chapter names" IsChecked="{Binding S.ShowDurationInChapters}" Margin="0,8,0,0"/>
+        </StackPanel>
+      </Border>
+      <Border Style="{StaticResource Section}">
+        <StackPanel>
+          <TextBlock Text="Appearance and downloads" Style="{StaticResource Heading}"/>
+          <DockPanel Style="{StaticResource Row}">
+            <Label Content="Theme" Style="{StaticResource RowLabel}"/>
+            <ComboBox ItemsSource="{Binding Themes}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding S.Theme}" HorizontalAlignment="Left" MinWidth="200" AutomationProperties.Name="Theme"/>
+          </DockPanel>
+          <DockPanel Style="{StaticResource Row}">
+            <Label Content="Downloaded pictures" Style="{StaticResource RowLabel}"/>
+            <Button DockPanel.Dock="Right" Content="Choose…" Command="{Binding ChooseArtworkFolderCommand}" Margin="8,0,0,0" AutomationProperties.Name="Choose picture folder"/>
+            <TextBox Text="{Binding S.ArtworkFolder, UpdateSourceTrigger=PropertyChanged}" ToolTip="Leave empty to use a temporary folder" AutomationProperties.Name="Downloaded pictures folder"/>
+          </DockPanel>
+          <TextBlock Text="Leave empty to use a temporary folder." Style="{StaticResource Subtle}" Margin="170,6,0,0"/>
+          <CheckBox Content="Delete downloaded pictures when ComComTag closes" IsChecked="{Binding S.DeleteArtworkOnExit}" Margin="0,8,0,0"/>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

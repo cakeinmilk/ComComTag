@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- packaging\package.ps1 fills in the version from Directory.Build.props.
+     Identity must match Partner Center > ComComTag > Product management > Product identity exactly. -->
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap rescap">
+  <Identity Name="cakeinmilk.ComComTag" Publisher="CN=F4DD84C2-EA34-4775-A082-08ADBF5299E1" Version="0.0.0.0" ProcessorArchitecture="x64"/>
+  <Properties>
+    <DisplayName>ComComTag</DisplayName>
+    <PublisherDisplayName>cakeinmilk</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <Description>Tag and rename MP3 recordings, and turn them into audiobooks with chapters.</Description>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0"/>
+  </Dependencies>
+  <Resources><Resource Language="en-GB"/></Resources>
+  <Applications>
+    <Application Id="ComComTag" Executable="ComComTag.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="ComComTag" Description="Tag and rename MP3 recordings, and turn them into audiobooks with chapters."
+                          BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png"/>
+    </Application>
+  </Applications>
+  <Capabilities><rescap:Capability Name="runFullTrust"/></Capabilities>
+</Package>
