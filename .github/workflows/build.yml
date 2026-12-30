@@ -23,11 +23,12 @@ jobs:
       - run: build\setup.ps1
       - run: packaging\package.ps1
       - name: Install the Store package and start it
+        shell: powershell # the certificate and package commands belong to Windows PowerShell
         run: |
           # The Store signs the real one. This signs a copy with a throwaway certificate.
           [xml]$m = Get-Content packaging\AppxManifest.xml
           $cert = New-SelfSignedCertificate -Type Custom -Subject $m.Package.Identity.Publisher -KeyUsage DigitalSignature -CertStoreLocation Cert:\CurrentUser\My -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
-          Export-Certificate $cert -FilePath test.cer | Out-Null
+          Export-Certificate -Cert $cert -FilePath test.cer | Out-Null
           Import-Certificate test.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
           Copy-Item dist\*-store.msix test.msix
           $signtool = (Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\signtool.exe" | Select-Object -Last 1).FullName
