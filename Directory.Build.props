@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <Version>3.0.0</Version>
+    <Company>cakeinmilk</Company>
+    <Product>ComComTag</Product>
+    <Copyright>Copyright © 2026 cakeinmilk</Copyright>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NeutralLanguage>en-GB</NeutralLanguage>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+</Project>

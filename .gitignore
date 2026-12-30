@@ -1,28 +1,8 @@
-# Visual Studio / Build Outputs
 bin/
 obj/
-*.exe
-*.dll
-!TagLibSharp.dll
-
-# Test Binaries & Temp Artifacts
-tests/*.exe
-tests/*.png
-tests/*.tmp
-tests/*.*
-tests/
-*.tmp
-*.bak
-settings.ini
-build.bat
-
-# IDE & User Specific Files
+dist/
+.dotnet/
+third_party/ffmpeg/
 .vs/
 *.user
 *.suo
-*.userosscache
-*.sln.docstates
-
-# Optional: Release binaries are uploaded to GitHub Releases
-# If you want to track release zips/exes in git, uncomment the line below:
-# !Releases/

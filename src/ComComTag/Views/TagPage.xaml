@@ -1,0 +1,93 @@
+<UserControl x:Class="ComComTag.Views.TagPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:v="clr-namespace:ComComTag.Views">
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="400"/></Grid.ColumnDefinitions>
+    <Border Style="{StaticResource Card}" Padding="4">
+      <Grid>
+        <ListBox x:Name="FileList" ItemsSource="{Binding Main.Files}" SelectionMode="Extended" ItemContainerStyle="{StaticResource FileRow}" SelectionChanged="OnSelectionChanged" ItemTemplate="{StaticResource FileName}" TextSearch.TextPath="Name"
+                 AutomationProperties.Name="MP3 files" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 VirtualizingPanel.ScrollUnit="Pixel" IsEnabled="{Binding IsBusy, Converter={StaticResource Not}}"/>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="{Binding Main.IsEmpty, Converter={StaticResource ShowIf}}" IsHitTestVisible="False">
+          <TextBlock Text="&#xE8D6;" FontFamily="{StaticResource Icons}" FontSize="40" HorizontalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+          <TextBlock Text="{Binding Main.EmptyText}" Margin="20,12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" TextAlignment="Center"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Border Grid.Column="1" Style="{StaticResource Card}" Margin="12,0,0,0">
+      <DockPanel>
+        <DockPanel Margin="16,12,16,10" DockPanel.Dock="Top" LastChildFill="True">
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button Style="{StaticResource IconButton}" Content="&#xE945;" ToolTip="Fill in from the filename" Command="{Binding FromNameCommand}"/>
+            <Button Style="{StaticResource IconButton}" Content="&#xE8C8;" ToolTip="Copy these details" Command="{Binding CopyCommand}" Margin="6,0,0,0"/>
+            <Button Style="{StaticResource IconButton}" Content="&#xE77F;" ToolTip="Paste details" Command="{Binding PasteCommand}" Margin="6,0,0,0"/>
+            <Button Style="{StaticResource IconButton}" Content="&#xE74D;" ToolTip="Clear tags from the files" Command="{Binding ClearCommand}" Margin="6,0,0,0"/>
+          </StackPanel>
+          <TextBlock Text="{Binding Heading}" Style="{StaticResource Heading}" TextWrapping="Wrap"/>
+        </DockPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="16,8,16,14" IsEnabled="{Binding CanEdit}">
+          <CheckBox Content="Rename the files too" IsChecked="{Binding Rename}"/>
+          <TextBlock Text="{Binding Preview}" Style="{StaticResource Subtle}" Margin="0,4,0,10" MinHeight="32" AutomationProperties.Name="New filename"/>
+          <Button x:Name="SaveButton" Content="{Binding SaveText}" Style="{DynamicResource AccentButtonStyle}" Command="{Binding SaveCommand}" ToolTip="Ctrl+S" HorizontalAlignment="Stretch" Height="36"/>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="16,0" IsEnabled="{Binding CanEdit}">
+          <Grid Margin="0,0,0,4">
+            <Grid.Resources>
+              <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+                <Setter Property="MinWidth" Value="0"/><Setter Property="Padding" Value="0"/><Setter Property="VerticalAlignment" Value="Top"/>
+                <Setter Property="HorizontalAlignment" Value="Right"/><Setter Property="Margin" Value="8,8,0,0"/>
+              </Style>
+            </Grid.Resources>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="58"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <TextBlock Grid.ColumnSpan="3" Text="In filename" Style="{StaticResource Subtle}" HorizontalAlignment="Right"/>
+
+            <Label Grid.Row="1" Content="Date" Style="{StaticResource FieldLabel}"/>
+            <Grid Grid.Row="1" Grid.Column="1" Margin="0,4">
+              <DatePicker x:Name="DateBox" SelectedDate="{Binding Date}" AutomationProperties.Name="Date" HorizontalAlignment="Stretch"/>
+              <TextBlock Style="{StaticResource MixedHint}" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" Visibility="{Binding DateMixed, Converter={StaticResource ShowIf}}"/>
+            </Grid>
+            <CheckBox Grid.Row="1" Grid.Column="2" IsChecked="{Binding NameDate}" ToolTip="Put the date in the filename" AutomationProperties.Name="Date in filename"/>
+
+            <Label Grid.Row="2" Content="Artist" Style="{StaticResource FieldLabel}" VerticalAlignment="Top" Margin="0,12,0,0"/>
+            <ItemsControl Grid.Row="2" Grid.Column="1" ItemsSource="{Binding Artists}" Focusable="False">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <DockPanel Margin="0,4">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" FontSize="12" Width="32" Height="32" Margin="6,0,0,0" Content="&#xE738;" ToolTip="Remove this artist"
+                            Command="{Binding DataContext.RemoveArtistCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}"
+                            Visibility="{Binding IsExtra, Converter={StaticResource ShowIf}}"/>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" FontSize="12" Width="32" Height="32" Margin="6,0,0,0" Content="&#xE710;" ToolTip="Add another artist"
+                            Command="{Binding DataContext.AddArtistCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                            Visibility="{Binding IsExtra, Converter={StaticResource HideIf}}"/>
+                    <Grid>
+                      <ComboBox IsEditable="True" Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Artist"
+                                ItemsSource="{Binding DataContext.Main.ArtistChoices, RelativeSource={RelativeSource AncestorType=ItemsControl}}"/>
+                      <TextBlock Style="{StaticResource MixedHint}" Visibility="{Binding DataContext.ArtistsMixed, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource ShowIf}}"/>
+                    </Grid>
+                  </DockPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <CheckBox Grid.Row="2" Grid.Column="2" IsChecked="{Binding NameArtist}" ToolTip="Put the artist in the filename" AutomationProperties.Name="Artist in filename"/>
+
+            <Label Grid.Row="3" Content="Show" Style="{StaticResource FieldLabel}"/>
+            <Grid Grid.Row="3" Grid.Column="1" Margin="0,4">
+              <TextBox Text="{Binding Show, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Show"/>
+              <TextBlock Style="{StaticResource MixedHint}" Visibility="{Binding ShowMixed, Converter={StaticResource ShowIf}}"/>
+            </Grid>
+            <CheckBox Grid.Row="3" Grid.Column="2" IsChecked="{Binding NameShow}" ToolTip="Put the show in the filename" AutomationProperties.Name="Show in filename"/>
+
+            <Label Grid.Row="4" Content="Venue" Style="{StaticResource FieldLabel}"/>
+            <Grid Grid.Row="4" Grid.Column="1" Margin="0,4">
+              <ComboBox IsEditable="True" Text="{Binding Venue, UpdateSourceTrigger=PropertyChanged}" ItemsSource="{Binding Main.VenueChoices}" AutomationProperties.Name="Venue"/>
+              <TextBlock Style="{StaticResource MixedHint}" Visibility="{Binding VenueMixed, Converter={StaticResource ShowIf}}"/>
+            </Grid>
+            <CheckBox Grid.Row="4" Grid.Column="2" IsChecked="{Binding NameVenue}" ToolTip="Put the venue in the filename" AutomationProperties.Name="Venue in filename"/>
+
+            <v:CoverEditor Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" DataContext="{Binding Cover}" Margin="0,10,0,4"/>
+          </Grid>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+  </Grid>
+</UserControl>

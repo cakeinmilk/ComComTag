@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ComComTag.Core/ComComTag.Core.csproj" />
+    <Project Path="src/ComComTag/ComComTag.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ComComTag.Tests/ComComTag.Tests.csproj" />
+  </Folder>
+</Solution>
