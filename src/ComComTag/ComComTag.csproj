@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>ComComTag</AssemblyName>
+    <RootNamespace>ComComTag</RootNamespace>
+    <AssemblyTitle>ComComTag</AssemblyTitle>
+    <Description>Tag, rename and bind live recordings</Description>
+    <ApplicationIcon>Assets\ComComTag.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Application.ThemeMode (the Fluent theme) is still marked experimental in .NET 10 -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <ProjectReference Include="..\ComComTag.Core\ComComTag.Core.csproj" />
+    <Resource Include="Assets\ComComTag.ico" />
+  </ItemGroup>
+  <!-- FFmpeg is fetched by build\setup.ps1; without it the app still runs, but can't build audiobooks -->
+  <ItemGroup>
+    <Content Include="..\..\third_party\ffmpeg\**" LinkBase="ffmpeg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

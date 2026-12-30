@@ -1,0 +1,56 @@
+<UserControl x:Class="ComComTag.Views.HelpPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <UserControl.Resources>
+    <Style x:Key="Section" TargetType="Border" BasedOn="{StaticResource Card}"><Setter Property="Padding" Value="18,14"/><Setter Property="Margin" Value="0,0,0,12"/></Style>
+    <Style x:Key="Para" TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Margin" Value="0,8,0,0"/><Setter Property="LineHeight" Value="20"/></Style>
+    <Style x:Key="Key" TargetType="TextBlock"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Width" Value="170"/></Style>
+  </UserControl.Resources>
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,12,0">
+    <StackPanel MaxWidth="860">
+      <TextBlock Text="Help" FontSize="26" FontWeight="SemiBold" Margin="2,0,0,14"/>
+      <Border Style="{StaticResource Section}">
+        <StackPanel>
+          <TextBlock Text="Tagging and renaming" Style="{StaticResource Heading}"/>
+          <TextBlock Style="{StaticResource Para}">Open a folder and select one or more MP3s. Fill in the details, check the new filename at the bottom, then save. The tags are written first, and existing files are never replaced: if a name is taken, the new file gets a number.</TextBlock>
+          <TextBlock Style="{StaticResource Para}">With several files selected, a box marked “Various” has different values in each file. Leave it alone and every file keeps its own, or type in it to change them all.</TextBlock>
+          <TextBlock Style="{StaticResource Para}">The boxes on the right choose what goes in the filename. They don't affect the tags. Use + to add more artists for a shared show.</TextBlock>
+          <TextBlock Style="{StaticResource Para}">The show is saved as the album, and the title is made of the date, show and venue.</TextBlock>
+        </StackPanel>
+      </Border>
+      <Border Style="{StaticResource Section}">
+        <StackPanel>
+          <TextBlock Text="Covers" Style="{StaticResource Heading}"/>
+          <TextBlock Style="{StaticResource Para}">Click the cover to choose a picture, drag one onto it, or copy a picture anywhere and paste it.</TextBlock>
+          <TextBlock Style="{StaticResource Para}">The link button gets the picture from a public Instagram post. If the post has several you can pick one, but Instagram sometimes only gives out the first. Only use pictures you have permission to use.</TextBlock>
+        </StackPanel>
+      </Border>
+      <Border Style="{StaticResource Section}">
+        <StackPanel>
+          <TextBlock Text="Audiobooks" Style="{StaticResource Heading}"/>
+          <TextBlock Style="{StaticResource Para}">Add MP3s as chapters, put them in order and rename them if you like. Build joins them into one M4B file with chapter marks, which works in Apple Books and most audiobook players. Your MP3s aren't changed.</TextBlock>
+        </StackPanel>
+      </Border>
+      <Border Style="{StaticResource Section}">
+        <StackPanel>
+          <TextBlock Text="Keyboard" Style="{StaticResource Heading}" Margin="0,0,0,8"/>
+          <ItemsControl x:Name="Keys" Focusable="False">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate><DockPanel Margin="0,3"><TextBlock Text="{Binding Value}" Style="{StaticResource Key}"/><TextBlock Text="{Binding Label}" TextWrapping="Wrap"/></DockPanel></DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+      <Border Style="{StaticResource Section}">
+        <StackPanel>
+          <TextBlock Text="{Binding Version, StringFormat=ComComTag {0}}" Style="{StaticResource Heading}"/>
+          <TextBlock Style="{StaticResource Para}">© 2026 cakeinmilk. ComComTag uses FFmpeg and TagLib#, which are free software under the LGPL.</TextBlock>
+          <WrapPanel Margin="0,10,0,0">
+            <Button Content="Website" Command="{Binding Main.OpenLinkCommand}" CommandParameter="https://github.com/cakeinmilk/ComComTag" Margin="0,0,8,0"/>
+            <Button Content="Privacy policy" Command="{Binding Main.OpenLinkCommand}" CommandParameter="https://github.com/cakeinmilk/ComComTag/blob/main/PRIVACY.md" Margin="0,0,8,0"/>
+            <Button Content="Licences" Click="OnLicences"/>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,114 @@
+<Window x:Class="ComComTag.Views.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:v="clr-namespace:ComComTag.Views"
+        Title="ComComTag" Icon="/Assets/ComComTag.ico" Width="1120" Height="760" MinWidth="920" MinHeight="600"
+        WindowStartupLocation="CenterScreen" AllowDrop="True" DragOver="OnDragOver" Drop="OnDrop">
+  <Window.InputBindings>
+    <KeyBinding Gesture="Ctrl+O" Command="{Binding BrowseCommand}"/>
+    <KeyBinding Gesture="F5" Command="{Binding RefreshCommand}"/>
+  </Window.InputBindings>
+  <Window.Resources>
+    <Style x:Key="Nav" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
+      <Setter Property="Margin" Value="6,2"/>
+      <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="Back" CornerRadius="6" Background="Transparent" Padding="4,9">
+              <Grid>
+                <Border x:Name="Bar" Width="3" Height="22" CornerRadius="1.5" HorizontalAlignment="Left" Margin="-4,0,0,0"
+                        Background="{DynamicResource AccentFillColorDefaultBrush}" Visibility="Hidden"/>
+                <StackPanel>
+                  <TextBlock x:Name="Icon" Text="{TemplateBinding Tag}" FontFamily="{StaticResource Icons}" FontSize="20" HorizontalAlignment="Center"/>
+                  <TextBlock Text="{TemplateBinding Content}" FontSize="11" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                </StackPanel>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Back" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Back" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}"/>
+                <Setter TargetName="Bar" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="Icon" Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="92"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <DockPanel LastChildFill="False" Margin="0,8">
+      <RadioButton x:Name="NavTag" DockPanel.Dock="Top" Style="{StaticResource Nav}" Content="Tag" Tag="&#xE8EC;" IsChecked="True" Checked="OnNavigate" ToolTip="Tag and rename MP3s (Ctrl+1)"/>
+      <RadioButton x:Name="NavBook" DockPanel.Dock="Top" Style="{StaticResource Nav}" Content="Audiobook" Tag="&#xE8F1;" Checked="OnNavigate" ToolTip="Build an audiobook (Ctrl+2)"/>
+      <RadioButton x:Name="NavHelp" DockPanel.Dock="Bottom" Style="{StaticResource Nav}" Content="Help" Tag="&#xE897;" Checked="OnNavigate" ToolTip="Help (F1)"/>
+      <RadioButton x:Name="NavSettings" DockPanel.Dock="Bottom" Style="{StaticResource Nav}" Content="Settings" Tag="&#xE713;" Checked="OnNavigate" ToolTip="Settings (Ctrl+,)"/>
+    </DockPanel>
+    <Grid Grid.Column="1" Margin="4,10,16,14">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <DockPanel x:Name="FolderBar" Margin="0,0,0,10">
+        <Button DockPanel.Dock="Left" Command="{Binding BrowseCommand}" ToolTip="Open a folder of MP3s (Ctrl+O)" AutomationProperties.Name="Open folder" Height="34">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="&#xE838;" FontFamily="{StaticResource Icons}" FontSize="15" Margin="0,0,8,0" VerticalAlignment="Center"/>
+            <TextBlock Text="Open folder"/>
+          </StackPanel>
+        </Button>
+        <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xEC50;" ToolTip="Show in File Explorer" Command="{Binding ShowInExplorerCommand}" Margin="6,0,0,0" IsEnabled="{Binding HasFolder}"/>
+        <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE72C;" ToolTip="Refresh (F5)" Command="{Binding RefreshCommand}" Margin="6,0,0,0" IsEnabled="{Binding HasFolder}"/>
+        <TextBlock DockPanel.Dock="Right" Text="{Binding FileCount}" Style="{StaticResource Subtle}" VerticalAlignment="Center" Margin="10,0,4,0"/>
+        <TextBlock Text="{Binding Folder}" ToolTip="{Binding Folder}" VerticalAlignment="Center" Margin="12,0,0,0" TextTrimming="CharacterEllipsis"/>
+      </DockPanel>
+      <Grid Grid.Row="1">
+        <v:TagPage x:Name="TagView" DataContext="{Binding Tagging}"/>
+        <v:AudiobookPage x:Name="BookView" DataContext="{Binding Audiobook}" Visibility="Collapsed"/>
+        <v:SettingsPage x:Name="SettingsView" DataContext="{Binding Options}" Visibility="Collapsed"/>
+        <v:HelpPage x:Name="HelpView" DataContext="{Binding Options}" Visibility="Collapsed"/>
+      </Grid>
+      <Border Grid.Row="2" x:Name="StatusBar" CornerRadius="6" BorderThickness="1" Padding="12,6,6,6" Margin="0,10,0,0" MaxHeight="150"
+              BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+        <Border.Style>
+          <Style TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource SystemFillColorAttentionBackgroundBrush}"/>
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding Status}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+              <DataTrigger Binding="{Binding StatusKind}" Value="Success"><Setter Property="Background" Value="{DynamicResource SystemFillColorSuccessBackgroundBrush}"/></DataTrigger>
+              <DataTrigger Binding="{Binding StatusKind}" Value="Warning"><Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBackgroundBrush}"/></DataTrigger>
+              <DataTrigger Binding="{Binding StatusKind}" Value="Error"><Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBackgroundBrush}"/></DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </Border.Style>
+        <DockPanel>
+          <TextBlock FontFamily="{StaticResource Icons}" FontSize="16" Margin="0,0,10,0" VerticalAlignment="Center">
+            <TextBlock.Style>
+              <Style TargetType="TextBlock">
+                <Setter Property="Text" Value="&#xE946;"/>
+                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorAttentionBrush}"/>
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding StatusKind}" Value="Success"><Setter Property="Text" Value="&#xE930;"/><Setter Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}"/></DataTrigger>
+                  <DataTrigger Binding="{Binding StatusKind}" Value="Warning"><Setter Property="Text" Value="&#xE7BA;"/><Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}"/></DataTrigger>
+                  <DataTrigger Binding="{Binding StatusKind}" Value="Error"><Setter Property="Text" Value="&#xEA39;"/><Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}"/></DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </TextBlock.Style>
+          </TextBlock>
+          <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" FontSize="11" Width="30" Height="30" Content="&#xE711;" ToolTip="Dismiss" Command="{Binding DismissStatusCommand}"
+                  Background="Transparent" BorderBrush="Transparent"/>
+          <Button DockPanel.Dock="Right" Content="Show in folder" Command="{Binding ShowStatusFileCommand}" Margin="10,0,4,0" VerticalAlignment="Center">
+            <Button.Style>
+              <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                <Style.Triggers><DataTrigger Binding="{Binding StatusFile}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers>
+              </Style>
+            </Button.Style>
+          </Button>
+          <ScrollViewer VerticalScrollBarVisibility="Auto" VerticalAlignment="Center">
+            <TextBlock x:Name="StatusText" Text="{Binding Status, NotifyOnTargetUpdated=True}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" TargetUpdated="OnStatusChanged"/>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

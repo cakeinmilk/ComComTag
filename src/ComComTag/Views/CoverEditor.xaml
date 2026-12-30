@@ -1,0 +1,36 @@
+<UserControl x:Class="ComComTag.Views.CoverEditor" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" AllowDrop="True" DragOver="OnDragOver" Drop="OnDrop">
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Button Width="112" Height="112" Padding="0" Command="{Binding BrowseCommand}" ToolTip="Choose a cover picture, or drag one here" AutomationProperties.Name="Choose a cover picture"
+            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+      <Grid>
+        <StackPanel VerticalAlignment="Center">
+          <StackPanel.Style>
+            <Style TargetType="StackPanel">
+              <Setter Property="Visibility" Value="Collapsed"/>
+              <Style.Triggers><DataTrigger Binding="{Binding Preview}" Value="{x:Null}"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+            </Style>
+          </StackPanel.Style>
+          <TextBlock Text="&#xE8B9;" FontFamily="{StaticResource Icons}" FontSize="26" HorizontalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+          <TextBlock Text="Cover" Style="{StaticResource Subtle}" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+        </StackPanel>
+        <Image Source="{Binding Preview}" Stretch="Uniform" Margin="3" RenderOptions.BitmapScalingMode="HighQuality"/>
+      </Grid>
+    </Button>
+    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+      <WrapPanel>
+        <Button Style="{StaticResource IconButton}" Content="&#xE8E5;" ToolTip="Choose a picture" Command="{Binding BrowseCommand}" Margin="0,0,6,6"/>
+        <Button Style="{StaticResource IconButton}" Content="&#xE77F;" ToolTip="Paste a picture" Command="{Binding PasteCommand}" Margin="0,0,6,6"/>
+        <Button Style="{StaticResource IconButton}" Content="&#xE71B;" ToolTip="Get the picture from an Instagram post" Command="{Binding InstagramCommand}" Margin="0,0,6,6"/>
+        <Button Style="{StaticResource IconButton}" Content="&#xE7A7;" ToolTip="Undo the new cover" Command="{Binding UndoCommand}" Margin="0,0,0,6"/>
+      </WrapPanel>
+      <Button Content="Other pictures…" Command="{Binding PickSlideCommand}" Visibility="{Binding HasSlides, Converter={StaticResource ShowIf}}" Margin="0,0,0,6"/>
+      <StackPanel Visibility="{Binding IsDownloading, Converter={StaticResource ShowIf}}">
+        <TextBlock Text="Downloading…" Style="{StaticResource Subtle}" Margin="0,0,0,4"/>
+        <ProgressBar IsIndeterminate="{Binding IsDownloading}"/>
+      </StackPanel>
+      <TextBlock Text="{Binding Caption}" Style="{StaticResource Subtle}"/>
+    </StackPanel>
+  </Grid>
+</UserControl>
