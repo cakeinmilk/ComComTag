@@ -28,8 +28,8 @@ $dotnet = if (Test-Path "$root\.dotnet\dotnet.exe") { "$root\.dotnet\dotnet.exe"
 if (Test-Path $dist) { Remove-Item -Recurse -Force $dist }
 New-Item -ItemType Directory $pri | Out-Null
 
-# Self-contained, so nobody has to install .NET
-Invoke-Tool $dotnet publish "$root\src\ComComTag" -c Release -r win-x64 --self-contained -p:PublishReadyToRun=true -p:DebugType=none -o $app --nologo
+# Self-contained, so nobody has to install .NET. The quotes stop PowerShell 7 splitting -p:name=value in two
+Invoke-Tool $dotnet publish "$root\src\ComComTag" -c Release -r win-x64 --self-contained '-p:PublishReadyToRun=true' '-p:DebugType=none' -o $app --nologo
 
 # The zip and the .msix don't depend on each other, so the zip is made in the background meanwhile
 $zip = if (-not $StoreOnly) {
